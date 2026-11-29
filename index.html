@@ -513,8 +513,10 @@
               /><span id="distanceValue">28 px</span></label
             >
             <p class="note">
-              Tap the centre or flick ↑ ↓ ← →. Each thumb works independently. ␣
-              = space, ↵ = newline. No autocorrection.
+              Kirjaimet aakkosjärjestyksessä (a–z, å, ä, ö): vasemman
+              peukalon näppäimet 1–3 = a–o, oikean 1–3 = p–ö.
+              Jokaisessa näppäimessä: napautus, ↑ ↓ ← →.
+              ␣ = välilyönti, ↵ = rivinvaihto. Ei automaattikorjausta.
             </p>
             <div id="mappingEditor"></div>
             <button id="resetMap" type="button" class="control">
@@ -646,7 +648,46 @@
       let SWIPE_PX = 28;
       const directions = ["tap", "up", "down", "left", "right"];
       // Row-major keys; common Finnish/English letters on taps, rarer symbols on flicks.
+      // Aakkoset ovat molemmissa flick-tiloissa samassa järjestyksessä.
+      // Vasemman peukalon kolme ensimmäistä näppäintä = a–o,
+      // oikean peukalon kolme ensimmäistä = p–ö.
+      // Kunkin näppäimen merkit: napautus, ↑, ↓, ←, →.
       const defaults = {
+        "flick23": {
+          "L": [
+            "abcde",
+            "fghij",
+            "klmno",
+            ".,!?-",
+            "01234",
+            "56789"
+          ],
+          "R": [
+            "pqrst",
+            "uvwxy",
+            "zåäö@",
+            "()[]€",
+            "#:;_+",
+            " /\\\n "
+          ]
+        },
+        "flick22": {
+          "L": [
+            "abcde",
+            "fghij",
+            "klmno",
+            ".,!?-"
+          ],
+          "R": [
+            "pqrst",
+            "uvwxy",
+            "zåäö0",
+            " :;\n "
+          ]
+        }
+      };
+      // Edelliset v0.5-oletukset asetusten turvallista siirtoa varten.
+      const recentDefaults = {
         flick23: {
           L: ["aäåq1", "e€£x2", "i()z3", 'oö"v4', "u+yw5", "t!?;6"],
           R: ["nmbc7", "srdf8", "lhgj9", "kp#@0", ".,:-_", " /\\\n "],
@@ -706,8 +747,13 @@
               )
                 maps[name][side] = rows.map((row, index) =>
                   row.map((char, d) =>
-                    !saved.mapVersion &&
-                    char === Array.from(previousDefaults[name][side][index])[d]
+                    (Number(saved.mapVersion) || 0) < 3 &&
+                    char ===
+                      Array.from(
+                        (Number(saved.mapVersion) >= 2
+                          ? recentDefaults
+                          : previousDefaults)[name][side][index],
+                      )[d]
                       ? maps[name][side][index][d]
                       : char,
                   ),
@@ -722,7 +768,7 @@
           localStorage.setItem(
             "thumb-flick-v1",
             JSON.stringify({
-              mapVersion: 2,
+              mapVersion: 3,
               mode,
               maps,
               distance: SWIPE_PX,

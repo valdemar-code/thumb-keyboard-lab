@@ -1,5 +1,5 @@
-// Thumb Keyboard Lab PWA — muuta versiota, kun julkaiset uusia tiedostoja.
-const CACHE_NAME = "thumb-keyboard-lab-v05-flick-space";
+// Thumb Keyboard Lab PWA — välimuistiversio vaihtuu aina julkaisun myötä.
+const CACHE_NAME = "thumb-keyboard-lab-v06-alphabetical-flick";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", event => {
