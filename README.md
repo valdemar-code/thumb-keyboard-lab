@@ -1,4 +1,4 @@
-# Thumb Keyboard Lab v0.5 — flick keyboard PWA
+# Thumb Keyboard Lab v0.6 — alphabetical flick keyboard PWA
 
 A two-thumb keyboard experiment for Finnish and English. Text is entered literally: no dictionary, autocorrection, predictions or spelling restrictions. Repeated characters and unusual words work normally. This is a standalone typing app, not an iOS system keyboard. Text is kept in memory and is lost on reload; settings are saved locally when browser storage is available. No text is sent to a server.
 
@@ -12,11 +12,11 @@ Open **Asetukset · Settings** to choose:
 
 In flick modes, tap the centre or flick **up, down, left or right**, then release. One completed contact enters exactly one character; a flick never also enters the tap character. Cancelled contacts enter nothing. The dominant axis determines diagonal flicks (horizontal wins a tie); release position determines the direction. Flick distance is adjustable from 12–60 CSS pixels. Both thumbs operate independently, even when touching at the same time. There is no timing requirement in flick modes.
 
-Every key displays its centre and four directional characters. Common Finnish/English letters are on taps; other letters, Finnish **ä ö å**, punctuation and symbols use flicks. These are experimental frequency-informed starting points, not measured optimal layouts. The smaller layout fits all Finnish/English letters but sacrifices dedicated digit slots; remap slots if you need digits, or use 2×3/chord mode.
+Every key displays its centre and four directional characters. The flick defaults now place letters in Finnish alphabetical order **a–z, å, ä, ö**, the same way in both modes: **left keys 1–3 = a–o** and **right keys 1–3 = p–ö**. Each key contains up to five consecutive letters in **Tap / ↑ / ↓ / ← / →** order; its other slots contain punctuation, digits or symbols. The 2×2 layout offers just one digit by default (0); 2×3 provides digits 0–9. Flick modes still allow arbitrary Finnish and English words without prediction or autocorrection. This is a learnability-first layout, not an optimized speed layout.
 
 Settings contain a per-key character table in **Tap / ↑ / ↓ / ← / →** order, numbered left-to-right and top-to-bottom for each thumb. Edit one character per cell; **␣** means space and **↵** means newline. At least one swipe must remain mapped to space. Edits apply on leaving the field. Invalid edits are rejected. **Reset this layout** restores only the selected flick layout. Mode, maps, flick distance and chord window survive reloads on the same origin. If storage is unavailable they remain usable for the current session.
 
-Both default flick layouts have a tappable **VÄLI** (space) key at the bottom right of the right keypad. Flicking right on it also enters space; flick left for newline. The 2×3 layout retains **h** on an upward flick of the right keypad’s third key. Unneeded accented letters have been replaced with currency signs, parentheses and other useful symbols. Existing saved defaults are upgraded automatically while custom mappings are preserved. In chord mode, any right-thumb key flicked right inserts space. Chord swipes remain:
+Both default flick layouts retain a tappable **VÄLI** (space) key at the bottom right of the right keypad. Flicking right on it also enters space, and flicking left enters newline. Existing v0.4/v0.5 default mappings are upgraded to the alphabetical map on the next launch, while individually customized character slots are preserved. **Reset this layout** restores the new alphabetical defaults. In chord mode, any right-thumb key flicked right inserts space. Chord swipes remain:
 
 | Thumb | ←      | →     | ↑   | ↓       |
 | ----- | ------ | ----- | --- | ------- |
