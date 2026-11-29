@@ -88,8 +88,29 @@ test("flick, chord, editing, settings, mobile layout and offline PWA", async () 
     });
     await page.reload();
     assert.equal(await page.evaluate(() => maps.flick23.L[0][0]), "*");
-    assert.equal(await page.evaluate(() => maps.flick23.L[1][1]), "€");
+    assert.equal(await page.evaluate(() => maps.flick23.L[1][1]), "g");
     assert.equal(await page.evaluate(() => maps.flick23.R[5][0]), " ");
+    // v0.5 maps migrate to alphabetical defaults; explicit user edits survive.
+    await page.evaluate(() => {
+      const oldMaps = Object.fromEntries(
+        Object.entries(recentDefaults).map(([name, sides]) => [
+          name,
+          Object.fromEntries(
+            Object.entries(sides).map(([side, rows]) => [
+              side, rows.map((row) => Array.from(row)),
+            ]),
+          ),
+        ]),
+      );
+      oldMaps.flick22.L[1][3] = "~";
+      localStorage.setItem(
+        "thumb-flick-v1",
+        JSON.stringify({ mode: "flick22", mapVersion: 2, maps: oldMaps }),
+      );
+    });
+    await page.reload();
+    assert.equal(await page.evaluate(() => maps.flick22.L[1][0]), "f");
+    assert.equal(await page.evaluate(() => maps.flick22.L[1][3]), "~");
     await page.evaluate(() => localStorage.clear());
     await page.reload();
     await page.locator("#information summary").click();
@@ -106,6 +127,11 @@ test("flick, chord, editing, settings, mobile layout and offline PWA", async () 
         /[éèíïóßü]/u.test(Object.values(rows).flat(2).join("")),
         false,
       );
+      const expectedAlphabet = "abcdefghijklmnopqrstuvwxyzåäö";
+      const actualAlphabet = [
+        ...rows.L.slice(0, 3), ...rows.R.slice(0, 3),
+      ].flat().filter((character) => expectedAlphabet.includes(character)).join("");
+      assert.equal(actualAlphabet, expectedAlphabet, mode + " alphabetical flick keys");
       await clear();
       await page.locator("#rightKeys .key").last().click();
       assert.equal(await text(), " ");
@@ -244,7 +270,7 @@ test("flick, chord, editing, settings, mobile layout and offline PWA", async () 
         type: "touchEnd",
         touchPoints: [],
       });
-      assert.equal(await text(), "ä");
+      assert.equal(await text(), "b");
       await clear();
       const right = await page.locator("#rightKeys .key").first().boundingBox();
       const other = {
@@ -268,7 +294,7 @@ test("flick, chord, editing, settings, mobile layout and offline PWA", async () 
         type: "touchEnd",
         touchPoints: [],
       });
-      assert.equal(await text(), "na");
+      assert.equal(await text(), "pa");
       assert.equal(await page.locator("#chords").textContent(), "0");
     }
     for (const width of [320, 390, 430]) {
